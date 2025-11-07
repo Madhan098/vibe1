@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CodeMind - Your AI Pair Programmer That Learns YOU. From first line to expert level, CodeMind evolves with your coding journey.">
+    <meta name="theme-color" content="#8B5CF6">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CodeMind: Your AI Pair Programmer That Learns YOU">
+    <meta property="og:description" content="From first line to expert level, CodeMind evolves with your coding journey">
+    <meta property="og:image" content="/assets/og-image.png">
+    
+    <title>CodeMind - AI Pair Programmer That Learns You</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Monaco Editor -->
+    <link rel="stylesheet" data-name="vs/editor/editor.main" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/editor/editor.main.css">
+    
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/css/styles.css">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+    <link rel="apple-touch-icon" href="/assets/icon-192.png">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app">
+        <!-- Landing Page -->
+        <div id="landing-page" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-background"></div>
+                <div class="container">
+                    <div class="hero-content" data-aos="fade-up">
+                        <h1 class="hero-title">
+                            CodeMind: Your AI Pair Programmer<br>
+                            <span class="gradient-text">That Learns YOU</span>
+                        </h1>
+                        <p class="hero-subtitle">
+                            From first line to expert level, CodeMind evolves with your coding journey
+                        </p>
+                        <button id="cta-sign-in" class="btn btn-primary btn-large" data-testid="button-sign-in-hero">
+                            <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                            </svg>
+                            Sign in with Google
+                        </button>
+                        <p class="hero-badge">Built for the StudentSmart Hackathon 2025</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Value Propositions -->
+            <section class="value-props">
+                <div class="container">
+                    <div class="grid-3" data-aos="fade-up" data-aos-delay="100">
+                        <div class="value-card">
+                            <div class="value-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                            </div>
+                            <h3 class="value-title">Learns Your Style</h3>
+                            <p class="value-description">Adapts to your preferences in real-time, no GitHub history required</p>
+                        </div>
+
+                        <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="value-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                </svg>
+                            </div>
+                            <h3 class="value-title">Teaches & Grows</h3>
+                            <p class="value-description">Suggests improvements tailored to your skill level</p>
+                        </div>
+
+                        <div class="value-card" data-aos="fade-up" data-aos-delay="300">
+                            <div class="value-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <h3 class="value-title">Works for Everyone</h3>
+                            <p class="value-description">No GitHub required, start from zero</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Problem/Solution -->
+            <section class="problem-solution">
+                <div class="container">
+                    <h2 class="section-title" data-aos="fade-up">Why Generic AI Fails You</h2>
+                    <p class="section-stat" data-aos="fade-up" data-aos-delay="100">
+                        Developers waste 47 minutes daily fixing AI suggestions
+                    </p>
+                    
+                    <div class="comparison-grid" data-aos="fade-up" data-aos-delay="200">
+                        <div class="comparison-side">
+                            <h3 class="comparison-title bad">Generic Copilot</h3>
+                            <div class="code-preview">
+                                <pre><code class="language-python"># Inconsistent naming
+def getUserData(userId):
+    result = fetchUser(user_id)  # Mixed styles
+    if result:
+        return result.to_dict()
+    else:  # Unnecessary else
+        return None</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="vs-divider">
+                            <span class="vs-badge">VS</span>
+                        </div>
+                        
+                        <div class="comparison-side">
+                            <h3 class="comparison-title good">CodeMind</h3>
+                            <div class="code-preview">
+                                <pre><code class="language-python"># Consistent with your style
+def get_user_data(user_id):
+    result = fetch_user(user_id)
+    if result:
+        return result.to_dict()
+    return None</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Innovation Features -->
+            <section class="innovation-features">
+                <div class="container">
+                    <h2 class="section-title" data-aos="fade-up">Innovation That Adapts To You</h2>
+                    
+                    <div class="feature-showcase" data-aos="fade-right" data-aos-delay="100">
+                        <div class="feature-content">
+                            <h3 class="feature-title">Real-Time Style Learning</h3>
+                            <p class="feature-description">
+                                CodeMind analyzes your code as you type, learning your unique patterns without requiring any existing codebase. 
+                                Start coding immediately and watch the AI adapt to your style in real-time.
+                            </p>
+                        </div>
+                        <div class="feature-demo">
+                            <div class="demo-window">
+                                <div class="demo-header">
+                                    <span class="demo-dot"></span>
+                                    <span class="demo-dot"></span>
+                                    <span class="demo-dot"></span>
+                                </div>
+                                <div class="demo-content">
+                                    <div class="typing-indicator">Analyzing your coding style...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-showcase reverse" data-aos="fade-left" data-aos-delay="200">
+                        <div class="feature-content">
+                            <h3 class="feature-title">Context-Aware Intelligence</h3>
+                            <p class="feature-description">
+                                Unlike generic tools, CodeMind understands the context of your code. 
+                                Suggestions change based on what you're building, your experience level, and your learning goals.
+                            </p>
+                        </div>
+                        <div class="feature-demo">
+                            <div class="demo-window">
+                                <div class="demo-header">
+                                    <span class="demo-dot"></span>
+                                    <span class="demo-dot"></span>
+                                    <span class="demo-dot"></span>
+                                </div>
+                                <div class="demo-content">
+                                    <div class="context-badge">Context: API Development</div>
+                                    <div class="context-badge">Level: Intermediate</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-showcase" data-aos="fade-right" data-aos-delay="300">
+                        <div class="feature-content">
+                            <h3 class="feature-title">Progressive Teaching Mode</h3>
+                            <p class="feature-description">
+                                CodeMind doesn't just suggest code—it teaches you better practices at your pace. 
+                                Explanations adapt to your skill level, helping you grow from beginner to expert.
+                            </p>
+                        </div>
+                        <div class="feature-demo">
+                            <div class="demo-window">
+                                <div class="demo-header">
+                                    <span class="demo-dot"></span>
+                                    <span class="demo-dot"></span>
+                                    <span class="demo-dot"></span>
+                                </div>
+                                <div class="demo-content">
+                                    <div class="teaching-message">💡 Pro tip: Consider using list comprehension here for better readability</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final CTA -->
+            <section class="final-cta">
+                <div class="container">
+                    <div class="cta-content" data-aos="fade-up">
+                        <h2 class="cta-title">Ready to Code Smarter?</h2>
+                        <p class="cta-subtitle">Join thousands of developers learning with CodeMind</p>
+                        <button id="cta-sign-in-footer" class="btn btn-primary btn-xl" data-testid="button-sign-in-footer">
+                            <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                            </svg>
+                            Sign in with Google to Start
+                        </button>
+                        <p class="privacy-note">
+                            <a href="#" class="privacy-link">Privacy Policy</a>
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Onboarding Page -->
+        <div id="onboarding-page" class="page">
+            <!-- Onboarding content will be dynamically loaded -->
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page">
+            <!-- Dashboard content will be dynamically loaded -->
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Loading...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>AOS.init({ duration: 800, once: true });</script>
+    
+    <!-- Monaco Editor -->
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
+    
+    <!-- Pyodide for Python execution -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="/js/utils.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/onboarding.js"></script>
+    <script src="/js/dashboard.js"></script>
+    <script src="/js/editor.js"></script>
+    <script src="/js/app.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => console.log('ServiceWorker registered'))
+                    .catch(err => console.log('ServiceWorker registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

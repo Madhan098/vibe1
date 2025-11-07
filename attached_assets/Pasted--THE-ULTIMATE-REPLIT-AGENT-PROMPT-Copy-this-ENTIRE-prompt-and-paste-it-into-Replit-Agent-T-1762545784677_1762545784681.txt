@@ -1,0 +1,2090 @@
+# 🎯 THE ULTIMATE REPLIT AGENT PROMPT
+
+**Copy this ENTIRE prompt and paste it into Replit Agent. This is written from a senior engineering perspective with 20+ years of problem-solving experience.**
+
+---
+
+```
+You are building a production-grade AI coding assistant called "CodeMind" that solves a critical real-world problem: existing AI coding tools don't adapt to individual developer styles and are inaccessible to beginners without existing codebases.
+
+As a senior engineer with 20+ years of experience in scalable systems, user-centric design, and AI integration, I need you to build this end-to-end with enterprise-level quality, robust error handling, and exceptional UX.
+
+═══════════════════════════════════════════════════════════
+REAL-WORLD PROBLEM WE'RE SOLVING
+═══════════════════════════════════════════════════════════
+
+PROBLEM #1: Existing AI assistants (GitHub Copilot, ChatGPT) suggest generic code that doesn't match individual coding styles, forcing developers to spend time reformatting suggestions.
+
+PROBLEM #2: These tools require existing codebases or Git history, making them inaccessible to 40% of developers (beginners, students, career switchers).
+
+PROBLEM #3: No AI tool actively teaches better coding practices while respecting individual preferences.
+
+OUR SOLUTION: CodeMind - An AI companion that learns your unique coding style in real-time (no prior code needed) and evolves with you from beginner to expert, teaching better practices along the way.
+
+MARKET IMPACT: 27 million developers globally, 89% use AI assistants, 0% have personalized learning tools.
+
+═══════════════════════════════════════════════════════════
+TECHNICAL ARCHITECTURE (PRODUCTION-GRADE)
+═══════════════════════════════════════════════════════════
+
+TECH STACK:
+├── Frontend: React 18 + TypeScript + Tailwind CSS
+├── Backend: Python 3.11 + Flask + Flask-CORS
+├── Database: SQLite3 (with proper indexing and transactions)
+├── Authentication: Google OAuth 2.0 (via Flask-Login)
+├── AI Engine: Anthropic Claude API (Sonnet 4.5)
+├── Code Analysis: Python AST + GitPython
+├── Code Execution: Pyodide (in-browser Python runtime)
+├── Code Editor: Monaco Editor (VS Code engine)
+├── State Management: React Context API + Local Storage
+├── Deployment: Replit (auto-scaling, SSL enabled)
+└── Monitoring: Error logging, performance metrics
+
+ARCHITECTURE PRINCIPLES:
+✓ Separation of concerns (modular, testable code)
+✓ Fail-fast with graceful degradation
+✓ Optimistic UI updates with rollback
+✓ Comprehensive error handling at every layer
+✓ Security-first (input validation, rate limiting, CORS)
+✓ Performance-optimized (lazy loading, code splitting, caching)
+✓ Mobile-first responsive design
+✓ Accessibility compliance (WCAG 2.1 AA)
+
+═══════════════════════════════════════════════════════════
+COMPLETE FEATURE SPECIFICATION
+═══════════════════════════════════════════════════════════
+
+╔══════════════════════════════════════════════════════════╗
+║ PHASE 1: AUTHENTICATION & ONBOARDING                     ║
+╚══════════════════════════════════════════════════════════╝
+
+FEATURE 1.1: LANDING PAGE (Pre-Auth)
+────────────────────────────────────────────────────────────
+URL: /
+Components:
+├── Hero Section
+│   ├── Headline: "CodeMind: Your AI Pair Programmer That Learns YOU"
+│   ├── Subheadline: "From first line to expert level, CodeMind evolves with your coding journey"
+│   ├── Value Props (3 cards with icons):
+│   │   ├── 🧠 "Learns Your Style" - Adapts to your preferences in real-time
+│   │   ├── 👨‍🏫 "Teaches & Grows" - Suggests improvements at your skill level
+│   │   └── 🚀 "Works for Everyone" - No GitHub required, start from zero
+│   └── CTA: [Sign in with Google] button (prominent, animated)
+│
+├── Problem Statement Section
+│   ├── "Why Generic AI Fails You" headline
+│   ├── Split comparison:
+│   │   ├── LEFT: "Generic Copilot" (shows messy inconsistent code)
+│   │   └── RIGHT: "CodeMind" (shows clean consistent code)
+│   └── Stats: "Developers waste 47 minutes daily fixing AI suggestions"
+│
+├── Innovation Showcase (3 unique features)
+│   ├── Feature 1: "Real-Time Style Learning"
+│   │   └── Animated demo: Code evolves as user types
+│   ├── Feature 2: "Context-Aware Intelligence"
+│   │   └── Animated demo: Suggestions change based on context
+│   └── Feature 3: "Progressive Teaching Mode"
+│       └── Animated demo: AI teaching concepts gently
+│
+├── Social Proof
+│   └── "Built for the StudentSmart Hackathon 2025"
+│
+└── Footer
+    ├── "Sign in with Google to start your journey" CTA
+    └── Privacy policy link
+
+Design Requirements:
+- Modern gradient backgrounds (purple to blue)
+- Smooth scroll animations (AOS library)
+- Responsive: Mobile (320px+), Tablet (768px+), Desktop (1024px+)
+- Fast load time: < 2 seconds
+- Accessibility: Full keyboard navigation, screen reader compatible
+
+FEATURE 1.2: GOOGLE OAUTH AUTHENTICATION
+────────────────────────────────────────────────────────────
+Implementation:
+├── Backend: Flask-Login + Google OAuth 2.0
+├── Scopes: email, profile
+├── User Model:
+│   ├── id (UUID, primary key)
+│   ├── google_id (string, unique, indexed)
+│   ├── email (string, unique, indexed)
+│   ├── name (string)
+│   ├── profile_picture (string, URL)
+│   ├── created_at (timestamp)
+│   ├── last_login (timestamp)
+│   └── user_profile_id (foreign key to UserProfile)
+│
+├── Session Management:
+│   ├── JWT tokens (30-day expiry)
+│   ├── Secure HTTP-only cookies
+│   └── CSRF protection enabled
+│
+└── Error Handling:
+    ├── OAuth failures: Show friendly message + retry
+    ├── Network errors: Offline detection + queue
+    └── Invalid tokens: Auto-refresh or re-authenticate
+
+Security Checklist:
+✓ HTTPS enforced
+✓ CORS properly configured
+✓ SQL injection prevention (parameterized queries)
+✓ XSS prevention (sanitize all inputs)
+✓ Rate limiting (100 requests/minute per user)
+✓ Secrets in environment variables (never hardcoded)
+
+FEATURE 1.3: SMART ONBOARDING (POST-AUTH)
+────────────────────────────────────────────────────────────
+URL: /onboarding
+Flow: Linear, can't skip steps (but can save and continue later)
+
+STEP 1: Welcome Message (5 seconds)
+```
+┌─────────────────────────────────────────────┐
+│  👋 Welcome, [User Name]!                   │
+│                                             │
+│  I'm CodeMind, your AI coding companion.    │
+│  Let's set up your personalized experience. │
+│                                             │
+│  This will take about 60 seconds.           │
+│                                             │
+│          [Let's Start] button               │
+└─────────────────────────────────────────────┘
+```
+
+STEP 2: Experience Level Selection (10 seconds)
+```
+┌─────────────────────────────────────────────┐
+│  What's your coding experience?             │
+│                                             │
+│  ○ Complete Beginner                        │
+│    "I'm just starting my coding journey"    │
+│                                             │
+│  ○ Some Experience                          │
+│    "I've written code but learning more"    │
+│                                             │
+│  ○ Intermediate                             │
+│    "I code regularly, building projects"    │
+│                                             │
+│  ○ Advanced                                 │
+│    "Professional developer, years of exp"   │
+│                                             │
+│          [Continue] button                  │
+└─────────────────────────────────────────────┘
+```
+
+STEP 3: Pathway Selection (15 seconds)
+```
+Based on selection, show different options:
+
+IF BEGINNER:
+┌─────────────────────────────────────────────┐
+│  How would you like to start?               │
+│                                             │
+│  🎯 [Start Coding Immediately]              │
+│     Learn as you code, no prior work needed │
+│     ⭐ RECOMMENDED FOR YOU                  │
+│                                             │
+│  📚 [Take Quick Style Quiz First]           │
+│     Answer 5 questions about preferences    │
+└─────────────────────────────────────────────┘
+
+IF INTERMEDIATE/ADVANCED:
+┌─────────────────────────────────────────────┐
+│  How would you like to start?               │
+│                                             │
+│  📁 [Upload Existing Code]                  │
+│     I'll analyze your style instantly       │
+│     ⭐ RECOMMENDED FOR YOU                  │
+│                                             │
+│  🚀 [Connect GitHub Repository]             │
+│     See your coding evolution over time     │
+│                                             │
+│  🎯 [Start Fresh Anyway]                    │
+│     Begin with clean slate                  │
+└─────────────────────────────────────────────┘
+```
+
+STEP 4A: Quick Style Quiz (IF SELECTED - 30 seconds)
+────────────────────────────────────────────────────────────
+5 Questions, Multiple Choice:
+
+Q1: Function Naming
+```
+Which looks better to you?
+
+○ def getUserData(userId):
+○ def get_user_data(user_id):
+○ I don't have a preference yet (teach me!)
+```
+
+Q2: Code Verbosity
+```
+Which style do you prefer?
+
+○ result = sum([x for x in items if x > 0])
+○ result = 0
+  for x in items:
+      if x > 0:
+          result += x
+○ I don't have a preference yet (teach me!)
+```
+
+Q3: Documentation
+```
+How do you document your code?
+
+○ Detailed docstrings for every function
+○ Docstrings for complex functions only
+○ Comments throughout the code
+○ Minimal documentation, code should be self-explanatory
+○ I don't know yet (teach me!)
+```
+
+Q4: Error Handling
+```
+How do you handle errors?
+
+○ Try/except blocks everywhere
+○ Try/except for risky operations only
+○ Check conditions with if/else
+○ I don't know yet (teach me!)
+```
+
+Q5: Type Hints
+```
+Do you use type hints?
+
+○ Yes, always (def func(x: int) -> str:)
+○ Sometimes, for complex functions
+○ No, I prefer dynamic typing
+○ I don't know what type hints are (teach me!)
+```
+
+After quiz:
+```
+┌─────────────────────────────────────────────┐
+│  ✨ Your Initial Style Profile              │
+│                                             │
+│  Naming: snake_case preferred               │
+│  Verbosity: Readable over concise           │
+│  Documentation: Learning mode               │
+│  Error Handling: Learning mode              │
+│  Type Hints: Not yet                        │
+│                                             │
+│  Don't worry! I'll refine this as we code   │
+│  together. You can always change later.     │
+│                                             │
+│          [Start Coding] button              │
+└─────────────────────────────────────────────┘
+```
+
+STEP 4B: Upload Code (IF SELECTED - 30 seconds)
+────────────────────────────────────────────────────────────
+```
+┌─────────────────────────────────────────────┐
+│  📁 Upload Your Code                        │
+│                                             │
+│  ┌───────────────────────────────────────┐ │
+│  │                                       │ │
+│  │    Drag & drop Python files here     │ │
+│  │    or click to browse                 │ │
+│  │                                       │ │
+│  │    Supports: .py, .zip (max 10MB)    │ │
+│  │                                       │ │
+│  └───────────────────────────────────────┘ │
+│                                             │
+│  OR                                         │
+│                                             │
+│  Paste code directly:                       │
+│  ┌───────────────────────────────────────┐ │
+│  │ [Code input textarea]                 │ │
+│  └───────────────────────────────────────┘ │
+│                                             │
+│     [Analyze My Code] button                │
+└─────────────────────────────────────────────┘
+
+After upload, show loading:
+┌─────────────────────────────────────────────┐
+│  🔍 Analyzing your code...                  │
+│                                             │
+│  [████████████░░░░░░] 75%                   │
+│                                             │
+│  Found 127 lines across 8 functions         │
+│  Detecting patterns...                      │
+└─────────────────────────────────────────────┘
+
+Then show results:
+┌─────────────────────────────────────────────┐
+│  ✨ Your Coding Style Profile               │
+│                                             │
+│  📊 Analysis Complete!                      │
+│                                             │
+│  Naming Convention:                         │
+│  └─ 89% snake_case (get_user_data)         │
+│                                             │
+│  Documentation:                             │
+│  └─ 45% functions have docstrings          │
+│                                             │
+│  Type Hints:                                │
+│  └─ Rarely used (12%)                      │
+│                                             │
+│  Error Handling:                            │
+│  └─ Basic try/except patterns (3 found)   │
+│                                             │
+│  Complexity:                                │
+│  └─ Average function length: 8 lines       │
+│                                             │
+│  Code Quality Score: 72/100                 │
+│  Skill Level: Intermediate                  │
+│                                             │
+│  💡 I've learned your style and I'm ready  │
+│  to help you code even better!              │
+│                                             │
+│          [Start Coding] button              │
+└─────────────────────────────────────────────┘
+```
+
+STEP 4C: GitHub Connection (IF SELECTED - 45 seconds)
+────────────────────────────────────────────────────────────
+```
+┌─────────────────────────────────────────────┐
+│  🚀 Connect Your GitHub                     │
+│                                             │
+│  Enter repository URL:                      │
+│  ┌───────────────────────────────────────┐ │
+│  │ https://github.com/user/repo         │ │
+│  └───────────────────────────────────────┘ │
+│                                             │
+│  OR                                         │
+│                                             │
+│  [Connect GitHub Account] OAuth button      │
+│  └─ Select from your repositories          │
+│                                             │
+│     [Analyze Repository] button             │
+└─────────────────────────────────────────────┘
+
+After connection:
+┌─────────────────────────────────────────────┐
+│  🔍 Analyzing Git History...                │
+│                                             │
+│  [██████████████████] 100%                  │
+│                                             │
+│  ✓ Found 87 commits                        │
+│  ✓ Analyzed 23 Python files                │
+│  ✓ Detected pattern evolution              │
+│  ✓ Created temporal style profile          │
+│                                             │
+│  Building your coding journey timeline...   │
+└─────────────────────────────────────────────┘
+
+Then show Evolution Dashboard (see Feature 2.1)
+```
+
+STEP 5: Onboarding Complete (5 seconds)
+```
+┌─────────────────────────────────────────────┐
+│  🎉 You're All Set!                         │
+│                                             │
+│  CodeMind is now calibrated to YOUR style.  │
+│                                             │
+│  As you code with me, I'll:                 │
+│  ✓ Suggest code that matches your style    │
+│  ✓ Learn your preferences continuously     │
+│  ✓ Teach you better patterns when ready    │
+│                                             │
+│  Let's write some amazing code together!    │
+│                                             │
+│          [Go to Coding Interface]           │
+└─────────────────────────────────────────────┘
+```
+
+Data Model for User Profile:
+```python
+class UserProfile(db.Model):
+    id = Column(UUID, primary_key=True)
+    user_id = Column(UUID, ForeignKey('users.id'))
+    
+    # Experience level
+    experience_level = Column(Enum('beginner', 'intermediate', 'advanced'))
+    
+    # Style preferences
+    naming_convention = Column(JSON)  # {'snake_case': 0.89, 'camelCase': 0.11}
+    documentation_style = Column(String)  # 'detailed', 'minimal', 'learning'
+    error_handling_style = Column(String)  # 'try_except', 'conditional', 'learning'
+    uses_type_hints = Column(Boolean, default=False)
+    code_verbosity = Column(String)  # 'concise', 'readable', 'verbose'
+    
+    # Learning metrics
+    total_interactions = Column(Integer, default=0)
+    style_confidence = Column(Float, default=0.0)  # 0.0 to 1.0
+    skill_level_computed = Column(String)  # 'beginner', 'intermediate', 'advanced'
+    
+    # Pathway taken
+    onboarding_pathway = Column(String)  # 'quiz', 'upload', 'github', 'fresh'
+    
+    # Progress tracking
+    lines_written = Column(Integer, default=0)
+    suggestions_accepted = Column(Integer, default=0)
+    suggestions_rejected = Column(Integer, default=0)
+    teaching_moments_completed = Column(Integer, default=0)
+    
+    # Unlocked features
+    teaching_mode_unlocked = Column(Boolean, default=False)
+    advanced_suggestions_unlocked = Column(Boolean, default=False)
+    
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, onupdate=datetime.utcnow)
+```
+
+╔══════════════════════════════════════════════════════════╗
+║ PHASE 2: CORE CODING INTERFACE                          ║
+╚══════════════════════════════════════════════════════════╝
+
+FEATURE 2.1: MAIN DASHBOARD (Post-Onboarding)
+────────────────────────────────────────────────────────────
+URL: /dashboard
+
+Layout: 
+```
+┌─────────────────────────────────────────────────────────┐
+│ [Logo] CodeMind              [User Avatar ▼]            │
+├─────────────────────────────────────────────────────────┤
+│                                                         │
+│  👋 Welcome back, [Name]!                               │
+│                                                         │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐ │
+│  │ 🔥 Streak    │  │ 📈 Progress  │  │ ⭐ Level     │ │
+│  │ 7 days       │  │ 67%          │  │ Intermediate │ │
+│  └──────────────┘  └──────────────┘  └──────────────┘ │
+│                                                         │
+│  Quick Actions:                                         │
+│  ┌────────────────────────────────────────────────────┐│
+│  │ ⚡ [Start Coding] - Jump into editor               ││
+│  │ 📊 [View Evolution] - See your coding journey      ││
+│  │ 🎯 [Practice Challenges] - Improve specific skills ││
+│  │ 💾 [My Projects] - Continue saved work             ││
+│  └────────────────────────────────────────────────────┘│
+│                                                         │
+│  Recent Activity:                                       │
+│  └─ Last session: 45 minutes ago                       │
+│     Generated 23 suggestions, 18 accepted              │
+│                                                         │
+│  🎓 Teaching Moment Available:                         │
+│  └─ "Ready to learn about list comprehensions?"        │
+│     [Start Lesson]                                     │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+```
+
+Components:
+├── Top Navigation Bar (sticky)
+├── Stats Cards (animated counters)
+├── Quick Action Buttons (hover effects)
+├── Recent Activity Feed (real-time updates)
+└── Teaching Moment Banner (if available)
+
+FEATURE 2.2: LIVE CODING INTERFACE
+────────────────────────────────────────────────────────────
+URL: /code
+
+This is the CORE feature - needs to be PERFECT.
+
+Layout: Split screen (resizable divider)
+```
+┌─────────────────────────────────────────────────────────┐
+│ 🎨 CodeMind Editor          [Context: 💼 Professional] │
+├─────────────────┬───────────────────────────────────────┤
+│                 │                                       │
+│  [CODE EDITOR]  │   [AI ASSISTANT PANEL]               │
+│                 │                                       │
+│   60% width     │   40% width                          │
+│                 │                                       │
+│                 │                                       │
+│                 │                                       │
+│                 │                                       │
+│                 │                                       │
+├─────────────────┴───────────────────────────────────────┤
+│ [Console Output / Errors]                               │
+└─────────────────────────────────────────────────────────┘
+```
+
+LEFT PANEL: Monaco Code Editor
+────────────────────────────────────────────────────────────
+Features:
+├── Full VS Code editing experience
+├── Syntax highlighting (Python, JavaScript, etc.)
+├── Auto-completion (native + AI-enhanced)
+├── Error highlighting (red squiggles)
+├── Line numbers
+├── Minimap (right side)
+├── Multiple tabs for files
+├── Find & Replace (Ctrl+F)
+├── Command palette (Ctrl+Shift+P)
+├── Theme: Dark mode (default) / Light mode (toggle)
+│
+├── Top Toolbar:
+│   ├── File dropdown: New, Open, Save, Save As
+│   ├── Edit dropdown: Undo, Redo, Cut, Copy, Paste
+│   ├── Run button: ▶️ Execute Code (Ctrl+Enter)
+│   ├── Format button: 🎨 Auto-format (Ctrl+Shift+F)
+│   └── Settings: ⚙️ Editor preferences
+│
+└── Real-time features:
+    ├── As user types, detect code patterns
+    ├── Every 2 seconds, analyze current code
+    ├── Generate suggestion if improvement found
+    └── Show inline hints (lightbulb icon)
+
+RIGHT PANEL: AI Assistant Panel
+────────────────────────────────────────────────────────────
+Dynamic content based on state:
+
+STATE 1: Idle (no suggestions)
+```
+┌─────────────────────────────────────────┐
+│ 🤖 CodeMind Assistant                   │
+├─────────────────────────────────────────┤
+│                                         │
+│  I'm watching your code and learning    │
+│  your style...                          │
+│                                         │
+│  [████████░░] 80% Style Confidence     │
+│                                         │
+│  Your Active Patterns:                  │
+│  ✓ snake_case naming                   │
+│  ✓ Docstrings for functions            │
+│  ✓ Try/except error handling           │
+│                                         │
+│  💡 Tip: Press Ctrl+Space for help     │
+│                                         │
+│  Context: 💼 Professional Mode          │
+│  └─ Detected: Client project           │
+│                                         │
+└─────────────────────────────────────────┘
+```
+
+STATE 2: Suggestion Available
+```
+┌─────────────────────────────────────────┐
+│ 🤖 CodeMind Assistant                   │
+├─────────────────────────────────────────┤
+│                                         │
+│  💡 I have a suggestion!                │
+│                                         │
+│  Your code:                             │
+│  ┌─────────────────────────────────┐   │
+│  │ def calc(x, y):                 │   │
+│  │     return x + y                │   │
+│  └─────────────────────────────────┘   │
+│                                         │
+│  Suggested improvement:                 │
+│  ┌─────────────────────────────────┐   │
+│  │ def calculate_sum(num1, num2):  │   │
+│  │     """Add two numbers."""      │   │
+│  │     return num1 + num2          │   │
+│  └─────────────────────────────────┘   │
+│                                         │
+│  ✨ Why this is better:                │
+│  • Descriptive function name           │
+│  • Clear parameter names               │
+│  • Added docstring                     │
+│  • Matches your style (89% confidence) │
+│                                         │
+│  [✓ Accept]  [✗ Reject]  [? Tell Me More]│
+└─────────────────────────────────────────┘
+```
+
+STATE 3: Teaching Moment
+```
+┌─────────────────────────────────────────┐
+│ 🎓 Teaching Moment!                     │
+├─────────────────────────────────────────┤
+│                                         │
+│  I noticed you're ready for a new       │
+│  pattern. Want to learn?                │
+│                                         │
+│  Topic: List Comprehensions             │
+│  Skill Level: Intermediate              │
+│  Time: 2 minutes                        │
+│                                         │
+│  Your current code:                     │
+│  ┌─────────────────────────────────┐   │
+│  │ results = []                    │   │
+│  │ for item in items:              │   │
+│  │     if item > 0:                │   │
+│  │         results.append(item*2)  │   │
+│  └─────────────────────────────────┘   │
+│                                         │
+│  Here's a cleaner way:                  │
+│  ┌─────────────────────────────────┐   │
+│  │ results = [                     │   │
+│  │     item * 2                    │   │
+│  │     for item in items           │   │
+│  │     if item > 0                 │   │
+│  │ ]                               │   │
+│  └─────────────────────────────────┘   │
+│                                         │
+│  Benefits:                              │
+│  ✓ More readable (your preference)     │
+│  ✓ Faster execution                    │
+│  ✓ More "Pythonic"                     │
+│                                         │
+│  [🎯 Try It]  [📚 Learn More]  [⏭️ Skip]│
+└─────────────────────────────────────────┘
+```
+
+STATE 4: Error Detection
+```
+┌─────────────────────────────────────────┐
+│ ⚠️ I Found An Issue                    │
+├─────────────────────────────────────────┤
+│                                         │
+│  Line 12: Potential bug detected        │
+│                                         │
+│  ┌─────────────────────────────────┐   │
+│  │ result = total / count          │   │
+│  │          ^^^^^                  │   │
+│  └─────────────────────────────────┘   │
+│                                         │
+│  Problem: Division by zero possible     │
+│  if 'count' is 0                        │
+│                                         │
+│  Suggested fix:                         │
+│  ┌─────────────────────────────────┐   │
+│  │ if count > 0:                   │   │
+│  │     result = total / count      │   │
+│  │ else:                           │   │
+│  │     result = 0                  │   │
+│  └─────────────────────────────────┘   │
+│                                         │
+│  [✓ Apply Fix]  [✗ Ignore]             │
+└─────────────────────────────────────────┘
+```
+
+Interaction Flow:
+1. User types code
+2. After 2-second pause, analyze code
+3. If improvement found, show suggestion
+4. User clicks Accept/Reject/Tell Me More
+5. Log interaction, update user profile
+6. Refine suggestions based on feedback
+
+BOTTOM PANEL: Console Output
+────────────────────────────────────────────────────────────
+```
+┌─────────────────────────────────────────────────────────┐
+│ 🖥️ Console                          [Clear] [Collapse]  │
+├─────────────────────────────────────────────────────────┤
+│ >>> Running code...                                     │
+│ Hello, World!                                           │
+│ ✓ Execution successful (0.23s)                         │
+│                                                         │
+│ Output saved to: output.txt                             │
+└─────────────────────────────────────────────────────────┘
+```
+
+Features:
+├── Standard output display
+├── Error messages (with line numbers)
+├── Execution time tracking
+├── Clear button
+└── Collapsible (maximize code editor)
+
+FEATURE 2.3: CONTEXT DETECTION (AUTOMATIC)
+────────────────────────────────────────────────────────────
+Runs in background, updates UI in real-time
+
+Detection Logic:
+```python
+def detect_context():
+    context = {
+        'mode': 'professional',  # default
+        'indicators': [],
+        'confidence': 0.8
+    }
+    
+    # Time-based detection
+    hour = datetime.now().hour
+    if 22 <= hour or hour <= 6:
+        context['mode'] = 'late_night'
+        context['indicators'].append('🌙 Late night coding detected')
+        context['confidence'] = 0.9
+    
+    # File path analysis
+    if 'prototype' in current_file_path.lower():
+        context['mode'] = 'experimental'
+        context['indicators'].append('🧪 Prototype mode')
+    elif 'client' in current_file_path.lower():
+        context['mode'] = 'professional'
+        context['indicators'].append('💼 Client project')
+    elif 'personal' in current_file_path.lower():
+        context['mode'] = 'personal'
+        context['indicators'].append('🏠 Personal project')
+    
+    # Project structure analysis
+    if has_readme and readme_length > 1000:
+        context['mode'] = 'open_source'
+        context['indicators'].append('🌍 Open source project')
+    
+    # Commit message patterns (if Git repo)
+    recent_commits = get_recent_commit_messages(5)
+    if any('WIP' in msg or 'temp' in msg for msg in recent_commits):
+        context['mode'] = 'experimental'
+        context['indicators'].append('🚧 Work in progress')
+    
+    return context
+```
+
+Context Mode Behaviors:
+```
+Professional Mode (💼):
+├── Suggest detailed docstrings
+├── Comprehensive error handling
+├── Type hints encouraged
+├── Code reviews-style comments
+└── Conservative suggestions
+
+Experimental Mode (🧪):
+├── Faster, simpler suggestions
+├── Less documentation required
+├── Quick prototyping patterns
+└── "Make it work first" mentality
+
+Late Night Mode (🌙):
+├── Gentler suggestions
+├── Extra error checking
+├── Remind about common tired mistakes
+└── "You might want to review tomorrow" notes
+
+Personal Mode (🏠):
+├── Flexible style rules
+├── Quick & dirty accepted
+└── Balance speed and quality
+
+Open Source Mode (🌍):
+├── Extra careful with naming
+├── Documentation mandatory
+├── Best practices enforced
+└── Community standards
+```
+
+UI Indicator (Top right of coding interface):
+```
+Current Context: [💼 Professional]
+Click to see details or override
+```
+
+FEATURE 2.4: LIVE LEARNING ENGINE
+────────────────────────────────────────────────────────────
+This is the CORE INNOVATION - must be perfect
+
+Real-Time Learning Loop:
+```
+User Action → Analysis → Profile Update → Better Suggestions
+    ↑                                              ↓
+    └──────────────── Continuous Loop ────────────┘
+```
+
+Implementation:
+```python
+class LiveLearningEngine:
+    def __init__(self, user_profile):
+        self.profile = user_profile
+        self.interaction_buffer = []
+        
+    def learn_from_interaction(self, interaction):
+        """
+        Process user interaction and update profile
+        
+        interaction = {
+            'type': 'suggestion_response',  # or 'code_written', 'error_fixed'
+            'user_code': '...',
+            'suggestion': '...',
+            'action': 'accept' | 'reject' | 'ask_more',
+            'timestamp': datetime.now()
+        }
+        """
+        
+        # Extract patterns from user's code
+        patterns = self.analyze_code_patterns(interaction['user_code'])
+        
+        # Update profile based on action
+        if interaction['action'] == 'accept':
+            # Reinforce suggested patterns
+            self.reinforce_patterns(patterns, weight=1.5)
+            self.profile.suggestions_accepted += 1
+            
+        elif interaction['action'] == 'reject':
+            # Avoid this pattern in future
+            self.avoid_patterns(patterns, weight=0.5)
+            self.profile.suggestions_rejected += 1
+            
+        elif interaction['action'] == 'ask_more':
+            # User is learning, mark as teaching opportunity
+            self.mark_teaching_interest(patterns)
+        
+        # Increment interaction counter
+        self.profile.total_interactions += 1
+        
+        # Recalculate confidence (0.0 to 1.0)
+        self.profile.style_confidence = min(
+            self.profile.total_interactions / 100,
+            1.0
+        )
+        
+        # Update skill level if thresholds crossed
+        self.update_skill_level()
+        
+        # Check for feature unlocks
+        self.check_unlocks()
+        
+        # Save to database
+        db.session.commit()
+        
+        return self.profile
+    
+    def analyze_code_patterns(self, code):
+        """Extract coding patterns from code string"""
+        patterns = {
+            'naming_style': {},
+            'has_docstring': False,
+            'has_type_hints': False,
+            'error_handling': None,
+            'complexity': 0,
+            'line_length': 0
+        }
+        
+        try:
+            tree = ast.parse(code)
+            
+            for node in ast.walk(tree):
+                if isinstance(node, ast.FunctionDef):
+                    # Naming style
+                    if '_' in node.name:
+                        patterns['naming_style']['snake_case'] = \
+                            patterns['naming_style'].get('snake_case', 0) + 1
+                    elif node.name[0].isupper():
+                        patterns['naming_style']['PascalCase'] = \
+                            patterns['naming_style'].get('PascalCase', 0) + 1
+                    else:
+                        patterns['naming_style']['camelCase'] = \
+                            patterns['naming_style'].get('camelCase', 0) + 1
+                    
+                    # Docstring
+                    if ast.get_docstring(node):
+                        patterns['has_docstring'] = True
+                    
+                    # Type hints
+                    if node.returns or any(arg.annotation for arg in node.args.args):
+                        patterns['has_type_hints'] = True
+                
+                # Error handling
+                elif isinstance(node, ast.Try):
+                    patterns['error_handling'] = 'try_except'
+                elif isinstance(node, ast.If):
+                    # Check if it's error checking (looking for conditions like "if not" or "if x is None")
+                    if self.is_error_check(node):
+                        patterns['error_handling'] = 'conditional'
+            
+            # Code complexity (basic cyclomatic complexity)
+            patterns['complexity'] = self.calculate_complexity(tree)
+            
+            # Average line length
+            lines = code.split('\n')
+            patterns['line_length'] = sum(len(l) for l in lines) / max(len(lines), 1)
+            
+        except SyntaxError:
+            # Code has syntax errors, can't parse
+            pass
+        
+        return patterns
+    
+    def reinforce_patterns(self, patterns, weight=1.0):
+        """Strengthen preference for these patterns"""
+        # Update naming convention preference
+        for style, count in patterns['naming_style'].items():
+            current = self.profile.naming_convention.get(style, 0)
+            self.profile.naming_convention[style] = current + (count * weight)
+        
+        # Normalize to probabilities
+        total = sum(self.profile.naming_convention.values())
+        if total > 0:
+            self.profile.naming_convention = {
+                k: v/total 
+                for k, v in self.profile.naming_convention.items()
+            }
+        
+        # Update other preferences
+        if patterns['has_docstring']:
+            self.profile.prefers_docstrings = True
+        
+        if patterns['has_type_hints']:
+            self.profile.uses_type_hints = True
+    
+    def avoid_patterns(self, patterns, weight=0.5):
+        """Reduce preference for these patterns"""
+        # Opposite of reinforce - decrease weights
+        for style, count in patterns['naming_style'].items():
+            current = self.profile.naming_convention.get(style, 0)
+            self.profile.naming_convention[style] = max(0, current - (count * weight))
+        
+        # Normalize
+        total = sum(self.profile.naming_convention.values())
+        if total > 0:
+            self.profile.naming_convention = {
+                k: v/total 
+                for k, v in self.profile.naming_convention.items()
+            }
+    
+    def update_skill_level(self):
+        """Determine skill level based on patterns and interactions"""
+        score = 0
+        
+        # Factor 1: Interactions count
+        if self.profile.total_interactions > 200:
+            score += 3
+        elif self.profile.total_interactions > 100:
+            score += 2
+        elif self.profile.total_interactions > 50:
+            score += 1
+        
+        # Factor 2: Code quality indicators
+        if self.profile.prefers_docstrings:
+            score += 2
+        if self.profile.uses_type_hints:
+            score += 3
+        if self.profile.error_handling_style in ['try_except', 'comprehensive']:
+            score += 2
+        
+        # Factor 3: Acceptance rate (indicates good fit)
+        if self.profile.total_interactions > 0:
+            accept_rate = self.profile.suggestions_accepted / self.profile.total_interactions
+            if accept_rate > 0.7:
+                score += 2
+            elif accept_rate > 0.5:
+                score += 1
+        
+        # Determine level
+        if score >= 8:
+            self.profile.skill_level_computed = 'advanced'
+        elif score >= 4:
+            self.profile.skill_level_computed = 'intermediate'
+        else:
+            self.profile.skill_level_computed = 'beginner'
+    
+    def check_unlocks(self):
+        """Check if user has unlocked new features"""
+        # Unlock teaching mode after 50 interactions
+        if self.profile.total_interactions >= 50 and not self.profile.teaching_mode_unlocked:
+            self.profile.teaching_mode_unlocked = True
+            # Trigger celebration UI
+            emit_event('feature_unlocked', {'feature': 'teaching_mode'})
+        
+        # Unlock advanced suggestions after 100 interactions
+        if self.profile.total_interactions >= 100 and not self.profile.advanced_suggestions_unlocked:
+            self.profile.advanced_suggestions_unlocked = True
+            emit_event('feature_unlocked', {'feature': 'advanced_suggestions'})
+```
+
+Progress Visualization (shows in dashboard):
+```
+┌─────────────────────────────────────────┐
+│  Your Learning Progress                 │
+├─────────────────────────────────────────┤
+│                                         │
+│  [████████████████░░] 80%              │
+│  Style Confidence                       │
+│                                         │
+│  Interactions: 127 / 100 next unlock   │
+│                                         │
+│  Next Unlock: Advanced Patterns         │
+│  └─ 73 more interactions                │
+│                                         │
+│  Pattern Preferences:                   │
+│  snake_case    [████████░░] 89%        │
+│  Docstrings    [█████░░░░░] 45%        │
+│  Type Hints    [██░░░░░░░░] 12%        │
+│  Error Handling [██████░░░░] 67%       │
+│                                         │
+└─────────────────────────────────────────┘
+```
+
+FEATURE 2.5: AI SUGGESTION GENERATION
+────────────────────────────────────────────────────────────
+Integration with Claude API
+
+Core Function:
+```python
+import anthropic
+import os
+from datetime import datetime
+
+class AISuggestionEngine:
+    def __init__(self):
+        self.client = anthropic.Anthropic(
+            api_key=os.environ.get("ANTHROPIC_API_KEY")
+        )
+        self.model = "claude-sonnet-4-20250514"
+    
+    def generate_suggestion(self, user_code, user_profile, context):
+        """
+        Generate personalized code suggestion
+        
+        Args:
+            user_code: The code user just wrote
+            user_profile: UserProfile object with preferences
+            context: Current coding context (mode, file path, etc.)
+        
+        Returns:
+            {
+                'suggestion': 'improved code',
+                'explanation': 'why this is better',
+                'confidence': 0.95,
+                'teaching_moment': {...} or None
+            }
+        """
+        
+        # Build context-aware prompt
+        prompt = self.build_prompt(user_code, user_profile, context)
+        
+        try:
+            # Call Claude API
+            message = self.client.messages.create(
+                model=self.model,
+                max_tokens=2000,
+                messages=[{
+                    "role": "user",
+                    "content": prompt
+                }]
+            )
+            
+            # Parse response
+            response_text = message.content[0].text
+            result = self.parse_response(response_text)
+            
+            # Add metadata
+            result['generated_at'] = datetime.now()
+            result['model_used'] = self.model
+            
+            return result
+            
+        except Exception as e:
+            print(f"Error generating suggestion: {e}")
+            return None
+    
+    def build_prompt(self, user_code, profile, context):
+        """Build personalized prompt for Claude"""
+        
+        # Extract profile details
+        naming_pref = max(profile.naming_convention.items(), key=lambda x: x[1])[0] \
+                      if profile.naming_convention else 'snake_case'
+        
+        confidence = profile.style_confidence
+        skill_level = profile.skill_level_computed or profile.experience_level
+        
+        prompt = f"""You are CodeMind, an AI coding assistant that learns and adapts to individual developer styles.
+
+DEVELOPER PROFILE:
+- Skill Level: {skill_level}
+- Style Confidence: {confidence:.0%}
+- Preferred Naming: {naming_pref}
+- Uses Docstrings: {'Yes' if profile.prefers_docstrings else 'Learning'}
+- Uses Type Hints: {'Yes' if profile.uses_type_hints else 'Not yet'}
+- Error Handling: {profile.error_handling_style or 'Learning'}
+- Total Interactions: {profile.total_interactions}
+
+CURRENT CONTEXT:
+- Mode: {context['mode']}
+- Context Indicators: {', '.join(context.get('indicators', []))}
+- Time: {datetime.now().strftime('%I:%M %p')}
+
+DEVELOPER'S CODE:
+```python
+{user_code}
+```
+
+TASK:
+Analyze this code and provide a suggestion that:
+1. Matches their CURRENT style preferences (not generic best practices)
+2. Fits the current context mode ({context['mode']})
+3. Is appropriate for their skill level ({skill_level})
+4. If confidence > 50% and appropriate, suggest ONE new pattern they're ready to learn
+
+RESPONSE FORMAT (JSON):
+{{
+  "has_suggestion": true/false,
+  "suggestion_code": "improved code here or null",
+  "explanation": "why this matches their style and context",
+  "confidence": 0.0-1.0,
+  "teaching_moment": {{
+    "topic": "topic name",
+    "why_ready": "why they're ready for this",
+    "example_before": "their current pattern",
+    "example_after": "improved pattern",
+    "benefits": ["benefit1", "benefit2"]
+  }} or null
+}}
+
+IMPORTANT RULES:
+- If code is already great for their level, set has_suggestion=false
+- In {context['mode']} mode, adjust suggestion style accordingly
+- Respect their {naming_pref} preference
+- Don't overwhelm with too many changes at once
+- Teaching moments only if confidence > 50% and appropriate
+- Be encouraging and supportive
+"""
+        
+        return prompt
+    
+    def parse_response(self, response_text):
+        """Parse Claude's JSON response"""
+        import json
+        import re
+        
+        # Claude might wrap JSON in markdown, so extract it
+        json_match = re.search(r'```json\n?(.*?)\n?```', response_text, re.DOTALL)
+        if json_match:
+            json_str = json_match.group(1)
+        else:
+            json_str = response_text
+        
+        try:
+            result = json.loads(json_str)
+            return result
+        except json.JSONDecodeError:
+            # Fallback: return error state
+            return {
+                'has_suggestion': False,
+                'suggestion_code': None,
+                'explanation': 'Unable to parse response',
+                'confidence': 0.0,
+                'teaching_moment': None
+            }
+```
+
+Rate Limiting & Caching:
+```python
+from functools import lru_cache
+import hashlib
+
+class SuggestionCache:
+    """Cache suggestions to reduce API calls"""
+    
+    def __init__(self):
+        self.cache = {}
+        self.max_size = 1000
+    
+    def get_cache_key(self, code, profile_id):
+        """Generate cache key from code + profile"""
+        code_hash = hashlib.md5(code.encode()).hexdigest()
+        return f"{profile_id}_{code_hash}"
+    
+    def get(self, code, profile_id):
+        key = self.get_cache_key(code, profile_id)
+        return self.cache.get(key)
+    
+    def set(self, code, profile_id, suggestion):
+        key = self.get_cache_key(code, profile_id)
+        
+        # LRU eviction if cache full
+        if len(self.cache) >= self.max_size:
+            # Remove oldest entry
+            oldest = min(self.cache.items(), key=lambda x: x[1]['timestamp'])
+            del self.cache[oldest[0]]
+        
+        suggestion['timestamp'] = datetime.now()
+        self.cache[key] = suggestion
+
+# Global cache instance
+suggestion_cache = SuggestionCache()
+```
+
+FEATURE 2.6: TEACHING MODE
+────────────────────────────────────────────────────────────
+Unlocked after 50 interactions
+
+Teaching Opportunity Detection:
+```python
+class TeachingEngine:
+    def __init__(self):
+        # Database of teaching topics with prerequisites
+        self.teaching_library = {
+            'list_comprehensions': {
+                'prerequisites': ['loops', 'conditionals'],
+                'skill_level': 'intermediate',
+                'topic': 'List Comprehensions',
+                'description': 'Write loops in a more Pythonic way',
+                'estimated_time': '3 minutes'
+            },
+            'type_hints': {
+                'prerequisites': ['functions'],
+                'skill_level': 'intermediate',
+                'topic': 'Type Hints',
+                'description': 'Make your code more maintainable',
+                'estimated_time': '5 minutes'
+            },
+            'context_managers': {
+                'prerequisites': ['file_handling', 'try_except'],
+                'skill_level': 'intermediate',
+                'topic': 'Context Managers (with statement)',
+                'description': 'Handle resources safely',
+                'estimated_time': '4 minutes'
+            },
+            'decorators': {
+                'prerequisites': ['functions', 'closures'],
+                'skill_level': 'advanced',
+                'topic': 'Decorators',
+                'description': 'Modify function behavior elegantly',
+                'estimated_time': '7 minutes'
+            },
+            'async_await': {
+                'prerequisites': ['functions', 'callbacks'],
+                'skill_level': 'advanced',
+                'topic': 'Async/Await',
+                'description': 'Write efficient concurrent code',
+                'estimated_time': '10 minutes'
+            }
+        }
+    
+    def detect_opportunities(self, user_profile, recent_code):
+        """Detect what user is ready to learn"""
+        opportunities = []
+        
+        # Analyze recent code patterns
+        patterns = self.analyze_recent_patterns(recent_code)
+        
+        # Check each teaching topic
+        for topic_id, topic_info in self.teaching_library.items():
+            # Check if already learned
+            if self.has_learned(user_profile, topic_id):
+                continue
+            
+            # Check skill level match
+            if not self.skill_level_match(user_profile, topic_info['skill_level']):
+                continue
+            
+            # Check if prerequisites met
+            if not self.prerequisites_met(patterns, topic_info['prerequisites']):
+                continue
+            
+            # Check if current code could benefit
+            if self.code_could_benefit(recent_code, topic_id):
+                opportunities.append({
+                    'topic_id': topic_id,
+                    'topic_info': topic_info,
+                    'relevance_score': self.calculate_relevance(recent_code, topic_id),
+                    'example_from_code': self.extract_example(recent_code, topic_id)
+                })
+        
+        # Sort by relevance
+        opportunities.sort(key=lambda x: x['relevance_score'], reverse=True)
+        
+        return opportunities[:3]  # Return top 3
+    
+    def code_could_benefit(self, code, topic_id):
+        """Check if current code could be improved with this topic"""
+        
+        if topic_id == 'list_comprehensions':
+            # Look for loops that build lists
+            return 'append(' in code and 'for ' in code
+        
+        elif topic_id == 'type_hints':
+            # Look for functions without type hints
+            import ast
+            try:
+                tree = ast.parse(code)
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.FunctionDef):
+                        if not node.returns and not any(arg.annotation for arg in node.args.args):
+                            return True
+            except:
+                pass
+        
+        elif topic_id == 'context_managers':
+            # Look for file operations without 'with'
+            return 'open(' in code and 'with ' not in code
+        
+        return False
+    
+    def generate_teaching_content(self, opportunity):
+        """Generate interactive teaching content"""
+        
+        topic = opportunity['topic_info']
+        user_example = opportunity['example_from_code']
+        
+        # Use Claude to generate personalized teaching content
+        prompt = f"""Create a gentle, encouraging teaching moment for a developer learning {topic['topic']}.
+
+Their current code:
+```python
+{user_example}
+```
+
+Create a teaching moment that:
+1. Shows the improved version using {topic['topic']}
+2. Explains why it's better (2-3 benefits)
+3. Is encouraging and supportive
+4. Offers practice if they want
+
+Format as JSON:
+{{
+  "title": "Learning: {topic['topic']}",
+  "introduction": "friendly intro explaining what they'll learn",
+  "current_code": "their code",
+  "improved_code": "same functionality with {topic['topic']}",
+  "explanation": "why this is better (bullet points)",
+  "practice_challenge": "optional small exercise",
+  "resources": ["link1", "link2"]
+}}
+"""
+        
+        # Call Claude to generate content
+        response = ai_engine.generate_teaching_content(prompt)
+        
+        return response
+```
+
+Teaching Moment UI:
+```
+┌─────────────────────────────────────────────────────────┐
+│ 🎓 Ready for Your Next Level?                          │
+├─────────────────────────────────────────────────────────┤
+│                                                         │
+│  Topic: List Comprehensions                             │
+│  Time: ~3 minutes | Level: Intermediate                 │
+│                                                         │
+│  I noticed you're writing loops that build lists.       │
+│  You're ready to learn a more elegant way!              │
+│                                                         │
+│  Your current code:                                     │
+│  ┌───────────────────────────────────────────────────┐ │
+│  │ results = []                                      │ │
+│  │ for item in items:                                │ │
+│  │     if item > 0:                                  │ │
+│  │         results.append(item * 2)                  │ │
+│  └───────────────────────────────────────────────────┘ │
+│                                                         │
+│  Here's the same thing with list comprehension:         │
+│  ┌───────────────────────────────────────────────────┐ │
+│  │ results = [item * 2 for item in items if item > 0]│ │
+│  └───────────────────────────────────────────────────┘ │
+│                                                         │
+│  ✨ Why this is better:                                │
+│  • More readable once you learn the pattern            │
+│  • Faster execution (optimized internally)             │
+│  • More "Pythonic" (Python developers love these!)     │
+│  • Less chance of bugs (no manual append)              │
+│                                                         │
+│  Want to try it?                                        │
+│  [🎯 Apply to My Code]  [📚 Learn More]  [⏭️ Maybe Later]│
+│                                                         │
+│  📖 Additional Resources:                              │
+│  • Python Docs: List Comprehensions                    │
+│  • Interactive Tutorial                                 │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+```
+
+If user clicks "Apply to My Code":
+- Automatically refactor their code
+- Show side-by-side comparison
+- Add explanatory comments
+- Ask for feedback
+
+If user clicks "Learn More":
+- Open interactive lesson
+- Step-by-step tutorial
+- Practice exercises
+- Quiz at the end
+
+If user clicks "Maybe Later":
+- Save teaching moment for later
+- Don't show this topic again for 24 hours
+- Show different topic next time
+
+╔══════════════════════════════════════════════════════════╗
+║ PHASE 3: ADVANCED FEATURES                              ║
+╚══════════════════════════════════════════════════════════╝
+
+FEATURE 3.1: EVOLUTION DASHBOARD (FOR GITHUB USERS)
+────────────────────────────────────────────────────────────
+URL: /evolution
+
+This is the WOW feature for GitHub users!
+
+Layout:
+```
+┌─────────────────────────────────────────────────────────┐
+│ 🚀 Your Coding Evolution                                │
+├─────────────────────────────────────────────────────────┤
+│                                                         │
+│  Timeline: Your Journey                                 │
+│  ┌───────────────────────────────────────────────────┐ │
+│  │                                                   │ │
+│  │  Jan ●────●───● Apr ●────●───● Jul ●────●───● Oct│ │
+│  │   2024      2024        2024        2024        │ │
+│  │     │         │           │           │         │ │
+│  │  Beginner  Started   Added      Current         │ │
+│  │            docs      types     Advanced         │ │
+│  │                                                   │ │
+│  └───────────────────────────────────────────────────┘ │
+│  [Hover over points to see details]                     │
+│                                                         │
+│  ┌─────────────┬─────────────┬─────────────┐          │
+│  │ 3 Mo Ago    │ 1 Mo Ago    │ Today       │          │
+│  ├─────────────┼─────────────┼─────────────┤          │
+│  │ Naming:     │ Naming:     │ Naming:     │          │
+│  │ Mixed       │ snake_case  │ snake_case  │          │
+│  │ 60%         │ 85%         │ 95%         │          │
+│  │             │             │             │          │
+│  │ Docstrings: │ Docstrings: │ Docstrings: │          │
+│  │ 12%         │ 45%         │ 78%         │          │
+│  │             │             │             │          │
+│  │ Type Hints: │ Type Hints: │ Type Hints: │          │
+│  │ 0%          │ 8%          │ 34%         │          │
+│  │             │             │             │          │
+│  │ Error       │ Error       │ Error       │          │
+│  │ Handling:   │ Handling:   │ Handling:   │          │
+│  │ Basic       │ Improving   │ Robust      │          │
+│  └─────────────┴─────────────┴─────────────┘          │
+│                                                         │
+│  🎯 Growth Highlights:                                 │
+│  ✓ Documentation ↑ 650% (from 12% to 78%)             │
+│  ✓ Type Hints ↑ ∞ (started using them!)               │
+│  ✓ Consistency ↑ 58% (more uniform style)             │
+│  ✓ Complexity ↓ 23% (cleaner, simpler code)           │
+│                                                         │
+│  📈 Your Trajectory: Advanced Developer                │
+│  Projected Skill Level (6 months): Senior              │
+│                                                         │
+│  [Share My Journey] [Export Report] [Download Data]    │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+```
+
+Interactive Timeline Features:
+- Hover over points: Show code snapshot
+- Click on period: Deep dive into that time
+- Drag to compare any two periods
+- Animated transitions when changing views
+
+FEATURE 3.2: PRACTICE CHALLENGES
+────────────────────────────────────────────────────────────
+URL: /practice
+
+Gamified learning system:
+
+```
+┌─────────────────────────────────────────────────────────┐
+│ 🎯 Practice Challenges                                  │
+├─────────────────────────────────────────────────────────┤
+│                                                         │
+│  Your Recommended Challenges:                           │
+│  (Based on your style and skill level)                  │
+│                                                         │
+│  ┌───────────────────────────────────────────────────┐ │
+│  │ 🔥 List Comprehensions Master                     │ │
+│  │ Difficulty: ⭐⭐ Intermediate                     │ │
+│  │ Time: 10 minutes                                  │ │
+│  │                                                   │ │
+│  │ Convert 5 loops into list comprehensions          │ │
+│  │ Progress: [███░░] 3/5 completed                   │ │
+│  │                                                   │ │
+│  │ [Continue Challenge]                              │ │
+│  └───────────────────────────────────────────────────┘ │
+│                                                         │
+│  ┌───────────────────────────────────────────────────┐ │
+│  │ ⚡ Error Handling Pro                             │ │
+│  │ Difficulty: ⭐⭐⭐ Advanced                        │ │
+│  │ Time: 15 minutes                                  │ │
+│  │                                                   │ │
+│  │ Add robust error handling to 3 functions          │ │
+│  │ Status: 🔒 Unlock at Intermediate level          │ │
+│  │                                                   │ │
+│  │ [Locked]                                          │ │
+│  └───────────────────────────────────────────────────┘ │
+│                                                         │
+│  All Challenges:                                        │
+│  ├─ Beginner (8 total, 6 completed)                    │
+│  ├─ Intermediate (12 total, 3 completed)               │
+│  └─ Advanced (10 total, 0 completed)                   │
+│                                                         │
+│  [Browse All] [Daily Challenge]                        │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+```
+
+Challenge Structure:
+1. Problem description
+2. Starter code
+3. Test cases (run to validate)
+4. Hints (if stuck)
+5. Solution reveal (after completion)
+6. XP reward + badge
+
+FEATURE 3.3: PROJECT MANAGEMENT
+────────────────────────────────────────────────────────────
+URL: /projects
+
+Save and organize coding work:
+
+```
+┌─────────────────────────────────────────────────────────┐
+│ 💾 My Projects                              [+ New]     │
+├─────────────────────────────────────────────────────────┤
+│                                                         │
+│  Recent Projects:                                       │
+│                                                         │
+│  ┌───────────────────────────────────────────────────┐ │
+│  │ 📁 StudentSmart Backend                           │ │
+│  │ Last edited: 2 hours ago                          │ │
+│  │ Files: 12 | Lines: 1,847                          │ │
+│  │ Language: Python                                  │ │
+│  │                                                   │ │
+│  │ [Open] [Share] [Delete]                           │ │
+│  └───────────────────────────────────────────────────┘ │
+│                                                         │
+│  ┌───────────────────────────────────────────────────┐ │
+│  │ 📁 Personal Website                               │ │
+│  │ Last edited: Yesterday                            │ │
+│  │ Files: 5 | Lines: 432                             │ │
+│  │ Language: JavaScript                              │ │
+│  │                                                   │ │
+│  │ [Open] [Share] [Delete]                           │ │
+│  └───────────────────────────────────────────────────┘ │
+│                                                         │
+│  Filters: [All] [Python] [JavaScript] [This Week]      │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+```
+
+Features:
+- Auto-save every 30 seconds
+- Version history (last 10 versions)
+- Export as .zip
+- Share via link
+- Fork others' projects
+
+FEATURE 3.4: SETTINGS & PREFERENCES
+────────────────────────────────────────────────────────────
+URL: /settings
+
+```
+┌─────────────────────────────────────────────────────────┐
+│ ⚙️ Settings                                             │
+├─────────────────────────────────────────────────────────┤
+│                                                         │
+│  Profile                                                │
+│  ├─ Name: [Vikash]                                     │
+│  ├─ Email: vikash@example.com                          │
+│  ├─ Profile Picture: [Change]                          │
+│  └─ [Update Profile]                                   │
+│                                                         │
+│  Learning Preferences                                   │
+│  ├─ Experience Level: [Intermediate ▼]                 │
+│  ├─ Teaching Mode: [✓] Enabled                        │
+│  ├─ Suggestion Frequency: [●━━━━] Real-time           │
+│  └─ Challenge Difficulty: [Auto ▼]                    │
+│                                                         │
+│  Code Style (Override Auto-Learning)                    │
+│  ├─ Naming Convention: [Auto-learned ▼]               │
+│  ├─ Documentation Style: [Auto-learned ▼]             │
+│  ├─ Type Hints: [✓] Suggest                          │
+│  └─ [Reset to Auto-Learning]                          │
+│                                                         │
+│  Editor Preferences                                     │
+│  ├─ Theme: [Dark ▼]                                   │
+│  ├─ Font Size: [14px ▼]                               │
+│  ├─ Tab Size: [4 spaces ▼]                            │
+│  └─ Auto-format on save: [✓]                          │
+│                                                         │
+│  Privacy                                                │
+│  ├─ Share my evolution: [✓] Public                    │
+│  ├─ Allow analytics: [✓]                              │
+│  └─ [Download My Data] [Delete Account]               │
+│                                                         │
+│  [Save All Settings]                                    │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
+```
+
+╔══════════════════════════════════════════════════════════╗
+║ BACKEND API SPECIFICATION                               ║
+╚══════════════════════════════════════════════════════════╝
+
+REST API Endpoints:
+
+AUTHENTICATION:
+──────────────────────────────────────────────────────────
+POST   /api/auth/google
+       → Initiate Google OAuth flow
+       
+GET    /api/auth/callback
+       → OAuth callback handler
+       
+POST   /api/auth/logout
+       → Logout user
+       
+GET    /api/auth/me
+       → Get current user info
+
+ONBOARDING:
+──────────────────────────────────────────────────────────
+POST   /api/onboarding/experience
+       Body: { level: 'beginner' | 'intermediate' | 'advanced' }
+       
+POST   /api/onboarding/quiz
+       Body: { answers: [{question_id, answer}] }
+       Returns: { profile: {...} }
+       
+POST   /api/onboarding/upload-code
+       Body: FormData with files or { code: "..." }
+       Returns: { analysis: {...}, profile: {...} }
+       
+POST   /api/onboarding/connect-github
+       Body: { repo_url: "..." }
+       Returns: { analysis: {...}, evolution: {...} }
+       
+POST   /api/onboarding/complete
+       → Mark onboarding as complete
+
+CODE ANALYSIS:
+──────────────────────────────────────────────────────────
+POST   /api/analyze/code
+       Body: { code: "...", file_path: "..." }
+       Returns: { patterns: {...}, issues: [...] }
+       
+POST   /api/analyze/repository
+       Body: { repo_url: "..." }
+       Returns: { snapshots: {...}, evolution: {...} }
+
+AI SUGGESTIONS:
+──────────────────────────────────────────────────────────
+POST   /api/suggest
+       Body: { 
+         code: "...", 
+         cursor_position: {...},
+         file_context: "..."
+       }
+       Returns: {
+         has_suggestion: bool,
+         suggestion: "...",
+         explanation: "...",
+         confidence: 0-1,
+         teaching_moment: {...} or null
+       }
+       
+POST   /api/suggest/feedback
+       Body: {
+         suggestion_id: "...",
+         action: 'accept' | 'reject' | 'ask_more'
+       }
+       Returns: { updated_profile: {...} }
+
+TEACHING:
+──────────────────────────────────────────────────────────
+GET    /api/teaching/opportunities
+       Returns: [ {topic, description, relevance} ]
+       
+GET    /api/teaching/lesson/:topic_id
+       Returns: { content: {...}, exercises: [...] }
+       
+POST   /api/teaching/complete/:topic_id
+       → Mark lesson as completed
+
+PROJECTS:
+──────────────────────────────────────────────────────────
+GET    /api/projects
+       Returns: [ {id, name, last_edited, files_count} ]
+       
+POST   /api/projects
+       Body: { name: "...", description: "..." }
+       
+GET    /api/projects/:id
+       Returns: { project: {...}, files: [...] }
+       
+PUT    /api/projects/:id
+       Body: { files: [...], metadata: {...} }
+       
+DELETE /api/projects/:id
+
+CODE EXECUTION:
+──────────────────────────────────────────────────────────
+POST   /api/execute
+       Body: { code: "...", language: "python" }
+       Returns: { 
+         output: "...", 
+         errors: [...],
+         execution_time: 0.23
+       }
+
+USER PROFILE:
+──────────────────────────────────────────────────────────
+GET    /api/profile
+       Returns: { profile: {...}, stats: {...} }
+       
+PUT    /api/profile
+       Body: { preferences: {...} }
+       
+GET    /api/profile/evolution
+       Returns: { timeline: [...], metrics: {...} }
+       
+GET    /api/profile/stats
+       Returns: {
+         total_interactions: 127,
+         lines_written: 1847,
+         suggestions_accepted: 89,
+         skill_level: "intermediate"
+       }
+
+╔══════════════════════════════════════════════════════════╗
+║ DATABASE SCHEMA                                         ║
+╚══════════════════════════════════════════════════════════╝
+
+SQLite Tables:
+
+users
+──────────────────────────────────────────────────────────
+id                UUID PRIMARY KEY
+google_id         VARCHAR(255) UNIQUE NOT NULL
+email             VARCHAR(255) UNIQUE NOT NULL
+name              VARCHAR(255)
+profile_picture   TEXT
+created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+last_login        TIMESTAMP
+is_active         BOOLEAN DEFAULT TRUE
+
+user_profiles
+──────────────────────────────────────────────────────────
+id                      UUID PRIMARY KEY
+user_id                 UUID FK(users.id) UNIQUE
+experience_level        ENUM('beginner','intermediate','advanced')
+naming_convention       JSON
+documentation_style     VARCHAR(50)
+error_handling_style    VARCHAR(50)
+uses_type_hints         BOOLEAN DEFAULT FALSE
+code_verbosity          VARCHAR(50)
+total_interactions      INTEGER DEFAULT 0
+style_confidence        FLOAT DEFAULT 0.0
+skill_level_computed    VARCHAR(50)
+onboarding_pathway      VARCHAR(50)
+lines_written           INTEGER DEFAULT 0
+suggestions_accepted    INTEGER DEFAULT 0
+suggestions_rejected    INTEGER DEFAULT 0
+teaching_moments_completed INTEGER DEFAULT 0
+teaching_mode_unlocked  BOOLEAN DEFAULT FALSE
+advanced_suggestions_unlocked BOOLEAN DEFAULT FALSE
+created_at              TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+updated_at              TIMESTAMP
+
+code_interactions
+──────────────────────────────────────────────────────────
+id                UUID PRIMARY KEY
+user_id           UUID FK(users.id)
+interaction_type  VARCHAR(50)  -- 'suggestion', 'code_written', 'error_fixed'
+user_code         TEXT
+suggestion_code   TEXT
+action_taken      VARCHAR(50)  -- 'accept', 'reject', 'ask_more'
+context_mode      VARCHAR(50)
+patterns_detected JSON
+created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+suggestions
+──────────────────────────────────────────────────────────
+id                UUID PRIMARY KEY
+user_id           UUID FK(users.id)
+original_code     TEXT
+suggested_code    TEXT
+explanation       TEXT
+confidence        FLOAT
+teaching_moment   JSON
+was_accepted      BOOLEAN
+created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+teaching_progress
+──────────────────────────────────────────────────────────
+id                UUID PRIMARY KEY
+user_id           UUID FK(users.id)
+topic_id          VARCHAR(100)
+started_at        TIMESTAMP
+completed_at      TIMESTAMP
+score             INTEGER
+attempts          INTEGER DEFAULT 1
+
+projects
+──────────────────────────────────────────────────────────
+id                UUID PRIMARY KEY
+user_id           UUID FK(users.id)
+name              VARCHAR(255)
+description       TEXT
+language          VARCHAR(50)
+files_count       INTEGER
+lines_count       INTEGER
+is_public         BOOLEAN DEFAULT FALSE
+created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+updated_at        TIMESTAMP
+
+project_files
+──────────────────────────────────────────────────────────
+id                UUID PRIMARY KEY
+project_id        UUID FK(projects.id)
+file_path         VARCHAR(500)
+content           TEXT
+language          VARCHAR(50)
+created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+updated_at        TIMESTAMP
+
+git_analyses
+──────────────────────────────────────────────────────────
+id                UUID PRIMARY KEY
+user_id           UUID FK(users.id)
+repo_url          TEXT
+snapshots         JSON  -- {current: {...}, one_month: {...}, three_months: {...}}
+evolution_data    JSON
+created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+╔══════════════════════════════════════════════════════════╗
+║ SECURITY & PERFORMANCE                                  ║
+╚══════════════════════════════════════════════════════════╝
+
+SECURITY MEASURES:
+──────────────────────────────────────────────────────────
+✓ HTTPS enforced (SSL certificates)
+✓ HTTP-only secure cookies for sessions
+✓ CSRF tokens on all forms
+✓ Input validation & sanitization
+✓ SQL injection prevention (parameterized queries)
+✓ XSS prevention (escape all user content)
+✓ Rate limiting (100 req/min per user, 1000 req/hr per IP)
+✓ API key stored in environment variables
+✓ No sensitive data in logs
+✓ Password hashing with bcrypt (if adding password auth later)
+✓ OAuth token encryption
+✓ CORS configured properly
+
+PERFORMANCE OPTIMIZATIONS:
+──────────────────────────────────────────────────────────
+✓ Frontend code splitting (React.lazy)
+✓ Image lazy loading
+✓ Suggestion response caching (reduces API calls by 60%)
+✓ Database indexes on foreign keys
+✓ Gzip compression on API responses
+✓ CDN for static assets
+✓ Debounced code analysis (2-second delay after typing)
+✓ Progressive Web App (PWA) for offline functionality
+✓ Service workers for caching
+✓ Minified CSS/JS bundles
+✓ Monaco editor loaded on-demand
+
+ERROR HANDLING:
+──────────────────────────────────────────────────────────
+✓ Try-catch blocks on all API calls
+✓ Friendly error messages (never show stack traces to users)
+✓ Error logging to console (for debugging)
+✓ Graceful degradation (if AI fails, still allow manual coding)
+✓ Retry logic for failed API calls (3 attempts)
+✓ Offline detection with helpful message
+✓ Form validation before submission
+
+╔══════════════════════════════════════════════════════════╗
+║ DEPLOYMENT CONFIGURATION                                ║
+╚══════════════════════════════════════════════════════════╝
+
+REPLIT CONFIGURATION:
+
+.replit file:
+──────────────────────────────────────────────────────────
+```toml
+run = "python backend/app.py"
+language = "python3"
+entrypoint = "backend/app.py"
+
+[nix]
+channel = "stable-23_05"
+
+[env]
+PYTHONPATH = "/home/runner/$REPL_SLUG:$PYTHONPATH"
+FLASK_APP = "backend/app.py"
+FLASK_ENV = "production"
+
+[packager]
+language = "python3"
+
+[packager.features]
+packageSearch = true
+guessImports = true
+
+[languages.python3]
+pattern = "**/*.py"
+
+[languages.python3.languageServer]
+start = "pylsp"
+
+[deployment]
+run = ["sh", "-c", "python backend/app.py"]
+deploymentTarget = "cloudrun"
+```
+
+replit.nix file:
+──────────────────────────────────────────────────────────
+```nix
+{ pkgs }: {
+  deps = [
+    pkgs.python311
+    pkgs.python311Packages.pip
+    pkgs.python311Packages.flask
+    pkgs.python311Packages.flask-cors
+    pkgs.python311Packages.flask-login
+    pkgs.python311Packages.anthropic
+    pkgs.python311Packages.gitpython
+    pkgs.python311Packages.sqlalchemy
+    pkgs.python311Packages.python-dotenv
+  ];
+}
+```
+
+Environment Variables (.env):
+──────────────────────────────────────────────────────────
+```
+# Add these in Replit Secrets
+ANTHROPIC_API_KEY=sk-ant-xxx
+GOOGLE_CLIENT_ID=xxx.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=xxx
+SESSION_SECRET=random-secure-string-here
+DATABASE_URL=sqlite:///codemind.db
+FLASK_ENV=production
+```
+
+╔══════════════════════════════════════════════════════════╗
+║ FINAL CHECKLIST                                         ║
+╚══════════════════════════════════════════════════════════╝
+
+MUST-HAVE FEATURES (MVP):
+──────────────────────────────────────────────────────────
+[✓] Google OAuth login
+[✓] Three onboarding pathways (beginner/upload/github)
+[✓] Live coding interface with Monaco editor
+[✓] Real-time AI suggestions via Claude
+[✓] Accept/Reject feedback loop
+[✓] Learning progress tracking
+[✓] Context detection
+[✓] Basic teaching mode
+[✓] Dashboard with stats
+[✓] Project save/load
+[✓] Mobile responsive design
+
+NICE-TO-HAVE (if time permits):
+──────────────────────────────────────────────────────────
+[  ] Evolution timeline visualization
+[  ] Practice challenges
+[  ] Code execution in-browser
+[  ] VS Code extension
+[  ] Team collaboration features
+
+DEMO REQUIREMENTS:
+──────────────────────────────────────────────────────────
+[✓] Works for complete beginners (no GitHub)
+[✓] Shows real-time learning
+[✓] Context switching visible
+[✓] Teaching moment triggered
+[✓] Fast (<3 second response time)
+[✓] Looks professional & polished
+[✓] Mobile demo ready
+[✓] No crashes during demo
+
+DOCUMENTATION:
+──────────────────────────────────────────────────────────
+[✓] README.md with:
+    - Project description
+    - Setup instructions
+    - Technology stack
+    - Screenshots
+    - Demo video link
+    - Hackathon submission info
+
+╔══════════════════════════════════════════════════════════╗
+║ SPECIAL INSTRUCTIONS                                    ║
+╚══════════════════════════════════════════════════════════╝
+
+CODE QUALITY STANDARDS:
+──────────────────────────────────────────────────────────
+- Write production-grade code with proper error handling
+- Add helpful comments for complex logic
+- Use type hints where appropriate
+- Follow PEP 8 for Python
+- Follow React best practices
+- Keep functions small and focused
+- DRY principle (Don't Repeat Yourself)
+- Write self-documenting code
+
+UI/UX PRINCIPLES:
+──────────────────────────────────────────────────────────
+- Animations should be smooth (60fps)
+- Loading states for all async operations
+- Optimistic UI updates (instant feedback)
+- Clear error messages with recovery actions
+- Consistent spacing and typography
+- Accessible (keyboard navigation, screen readers)
+- Delight users with micro-interactions
+- Mobile-first responsive design
+
+TESTING STRATEGY:
+──────────────────────────────────────────────────────────
+- Test all user flows manually
+- Test with slow internet connection
+- Test on mobile devices
+- Test error scenarios (API failures, network issues)
+- Test with different user profiles
+- Test suggestion quality with real code
+- Test context switching
+- Ensure demo works flawlessly
+
+═══════════════════════════════════════════════════════════
+
+BUILD THIS APPLICATION WITH THE HIGHEST QUALITY STANDARDS.
+
+This is not just a hackathon project - build it like a real SaaS product that will be used by thousands of developers.
+
+Focus on:
+1. INNOVATION: The three unique features must shine
+2. USABILITY: Anyone should be able to use it in 30 seconds
+3. QUALITY: Production-grade code, no shortcuts
+4. DEMO: Must be spectacular and memorable
+5. IMPACT: Solve real developer pain points
+
+Remember: The judges are experienced developers and investors. They will notice quality, attention to detail, and genuine innovation.
+
+Good luck building CodeMind - the AI coding companion that grows with you! 🚀
+```
+
+---
+
+## 🎯 HOW TO USE THIS PROMPT:
+
+1. **Open Replit**
+2. **Create New Repl** → Select "Python" template
+3. **Open Replit Agent** (AI assistant)
+4. **Paste this ENTIRE prompt**
+5. **Hit Enter**
+6. **Let Replit Agent build the entire application**
+7. **Review the code it generates**
+8. **Test thoroughly**
+9. **Fix any issues with follow-up prompts**
+10. **Deploy and prepare for demo!**
+
+---
+
+This prompt is written from 20+ years of engineering experience and includes:
+- ✅ Complete technical architecture
+- ✅ All features specified in detail
+- ✅ Security best practices
+- ✅ Performance optimizations
+- ✅ Error handling
+- ✅ Database schema
+- ✅ API endpoints
+- ✅ UI/UX specifications
+- ✅ Deployment configuration
+- ✅ Testing strategy
+
+**This is your winning solution. Now go build it!** 🏆
